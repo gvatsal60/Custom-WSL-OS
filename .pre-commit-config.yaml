@@ -63,7 +63,7 @@ repos:
       - id: pyupgrade
   # Autopep8 for auto-formatting Python code
   - repo: https://github.com/hhatto/autopep8
-    rev: "v2.3.2"
+    rev: "v2.4.0"
     hooks:
       - id: autopep8
   # Isort for sorting Python imports
