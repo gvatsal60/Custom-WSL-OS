@@ -1,0 +1,83 @@
+# ##########################################################################
+# File: Dockerfile.alpine
+# Author: Vatsal Gupta (gvatsal60)
+# Description: Alpine-based custom WSL distribution image.
+# ##########################################################################
+
+# ##########################################################################
+# License
+# ##########################################################################
+# This Dockerfile is licensed under the Apache 2.0 License.
+
+# ##########################################################################
+# Base Image
+# ##########################################################################
+FROM alpine:3.20 AS base
+
+# ##########################################################################
+# Maintainer
+# ##########################################################################
+LABEL maintainer="Vatsal Gupta (gvatsal60)"
+
+# ##########################################################################
+# Install Dependencies
+# ##########################################################################
+# Define the arguments
+ARG HELPER_SCRIPT_SRC="scripts"
+ARG HELPER_SCRIPT="alpine-util.sh"
+ARG USERNAME="alpine"
+ARG USER_UID=1000
+ARG USER_GID=${USER_UID}
+
+RUN apk update \
+  && apk add --no-cache \
+  bash \
+  bash-completion \
+  build-base \
+  ca-certificates \
+  coreutils \
+  curl \
+  docker \
+  docker-cli-compose \
+  git \
+  gnupg \
+  htop \
+  iproute2 \
+  jq \
+  less \
+  libstdc++ \
+  lsof \
+  man \
+  nano \
+  ncdu \
+  net-tools \
+  openssh-client \
+  procps \
+  psmisc \
+  rsync \
+  strace \
+  sudo \
+  unzip \
+  vim \
+  wget \
+  zip \
+  zlib \
+  && rm -rf /var/cache/apk/*
+
+# ##########################################################################
+# Copy Files
+# ##########################################################################
+# Copy the helper script from the 'scripts' directory into the /tmp/scripts directory
+COPY "${HELPER_SCRIPT_SRC}/${HELPER_SCRIPT}" "/tmp/${HELPER_SCRIPT_SRC}/"
+
+# ##########################################################################
+# Command to Run
+# ##########################################################################
+# Run a series of commands:
+# 1. Execute the 'alpine-util.sh' script with USERNAME as an argument
+# 2. Clean up APK caches to reduce image size
+# 3. Remove temporary files and directories
+RUN bash "/tmp/${HELPER_SCRIPT_SRC}/${HELPER_SCRIPT}" "${USERNAME}" "${USER_UID}" "${USER_GID}" \
+  && rm -rf /var/cache/apk/* "/tmp/${HELPER_SCRIPT_SRC}/"
+
+CMD ["/bin/bash"]

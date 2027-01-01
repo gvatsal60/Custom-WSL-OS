@@ -16,7 +16,7 @@ Welcome! This guide will walk you through the process of setting up Windows Subs
 
 2. WSL Installed: If you haven't installed WSL yet, follow the instructions on Microsoft's official [WSL documentation](https://learn.microsoft.com/en-us/windows/wsl/install) before proceeding
 
-3. Custom Ubuntu Image: You should have your custom Ubuntu image ready in .tar format
+3. Custom OS Image: You should have your custom Ubuntu (or Alpine) image ready in .tar format
 
 4. Docker: Ensure Docker and Docker Compose are installed on your system. Follow Docker’s [installation instructions](https://docs.docker.com/engine/install/) if you haven't installed Docker yet.
 
@@ -123,6 +123,8 @@ Welcome! This guide will walk you through the process of setting up Windows Subs
 [Microsoft WSL Documentation](https://docs.microsoft.com/en-us/windows/wsl/)
 
 [Ubuntu WSL Guide](https://ubuntu.com/wsl)
+
+[Alpine WSL Guide](https://wiki.alpinelinux.org/wiki/WSL)
 
 [Troubleshooting WSL](https://docs.microsoft.com/en-us/windows/wsl/install-troubleshoot)
 
